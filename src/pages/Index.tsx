@@ -16,7 +16,7 @@ import { analyzeMessage } from '@/lib/analyzer';
 import { getRandomScam, categoryLabels, tacticLabels } from '@/data/sampleScams';
 import { AnalysisResult } from '@/types/analysis';
 import { useUserStats } from '@/hooks/useUserStats';
-import { Link } from 'react-router-dom';
+import { useThreatAlerts } from '@/hooks/useThreatAlerts';
 
 export default function Index() {
   const [message, setMessage] = useState('');
@@ -25,6 +25,7 @@ export default function Index() {
   const [currentStep, setCurrentStep] = useState(0);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const { recordAnalysis } = useUserStats();
+  const { addAlert } = useThreatAlerts();
 
   const handleAnalyze = async () => {
     if (!message.trim()) return;
@@ -45,6 +46,9 @@ export default function Index() {
     setResult(analysisResult);
     setIsAnalyzing(false);
     recordAnalysis(analysisResult.riskScore);
+    
+    // Add threat alert if high risk
+    addAlert(analysisResult, message);
   };
 
   const handleDemoMode = () => {

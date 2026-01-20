@@ -14,6 +14,8 @@ import {
   Wifi
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useThreatAlerts } from '@/hooks/useThreatAlerts';
+import { ThreatAlertPanel } from '@/components/ThreatAlertPanel';
 
 const navItems = [
   { 
@@ -49,6 +51,7 @@ const navItems = [
 export function SOCSidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const location = useLocation();
+  const { alerts, dismissAlert } = useThreatAlerts();
 
   return (
     <motion.aside
@@ -206,6 +209,30 @@ export function SOCSidebar() {
           );
         })}
       </nav>
+
+      {/* Threat Alerts Panel */}
+      {!isCollapsed && alerts.length > 0 && (
+        <div className="border-t border-sidebar-border">
+          <ThreatAlertPanel 
+            alerts={alerts} 
+            isCollapsed={isCollapsed}
+            onDismiss={dismissAlert}
+          />
+        </div>
+      )}
+
+      {/* Alert Badge for Collapsed State */}
+      {isCollapsed && alerts.length > 0 && (
+        <div className="mx-3 mb-2">
+          <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 1, repeat: Infinity }}
+            className="flex items-center justify-center p-2 rounded-lg bg-neon-red/10 border border-neon-red/30"
+          >
+            <span className="text-xs font-bold text-neon-red">{alerts.length}</span>
+          </motion.div>
+        </div>
+      )}
 
       {/* Network Status */}
       {!isCollapsed && (
