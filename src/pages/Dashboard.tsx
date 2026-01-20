@@ -25,11 +25,6 @@ export default function Dashboard() {
       <AnimatedBackground />
       
       <div className="relative z-10 container mx-auto px-4 py-8">
-        <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-primary mb-6">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Analyzer
-        </Link>
-
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}

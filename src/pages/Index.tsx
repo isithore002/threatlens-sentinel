@@ -66,19 +66,11 @@ export default function Index() {
         >
           <div className="flex items-center justify-center gap-3 mb-4">
             <Shield className="w-10 h-10 text-primary" />
-            <h1 className="text-4xl font-bold neon-text-cyan">FraudLens</h1>
+            <h1 className="text-4xl font-bold neon-text-cyan">Scam Analyzer</h1>
           </div>
           <p className="text-muted-foreground max-w-xl mx-auto">
             AI-powered scam detection for India. Analyze suspicious messages and protect yourself from fraud.
           </p>
-          <div className="flex justify-center gap-4 mt-6">
-            <Link to="/training">
-              <Button variant="outline" className="btn-neon">Training Simulator</Button>
-            </Link>
-            <Link to="/dashboard">
-              <Button variant="outline" className="btn-neon">Dashboard</Button>
-            </Link>
-          </div>
         </motion.div>
 
         {/* Main Grid */}

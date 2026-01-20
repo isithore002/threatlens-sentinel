@@ -78,11 +78,6 @@ export default function Training() {
       <AnimatedBackground />
       
       <div className="relative z-10 container mx-auto px-4 py-8 max-w-2xl">
-        <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-primary mb-6">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Analyzer
-        </Link>
-
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold neon-text-cyan">Scam Training</h1>
           <span className="text-sm text-muted-foreground">
