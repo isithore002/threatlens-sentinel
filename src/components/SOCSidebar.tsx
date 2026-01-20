@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { 
@@ -16,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useThreatAlerts } from '@/hooks/useThreatAlerts';
 import { ThreatAlertPanel } from '@/components/ThreatAlertPanel';
+import { useSidebarState } from '@/hooks/useSidebarState';
 
 const navItems = [
   { 
@@ -49,7 +49,7 @@ const navItems = [
 ];
 
 export function SOCSidebar() {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const { isCollapsed, toggleCollapsed } = useSidebarState();
   const location = useLocation();
   const { alerts, dismissAlert } = useThreatAlerts();
 
@@ -256,7 +256,7 @@ export function SOCSidebar() {
 
       {/* Collapse Toggle */}
       <button
-        onClick={() => setIsCollapsed(!isCollapsed)}
+        onClick={toggleCollapsed}
         className={cn(
           "m-3 p-2 rounded-lg",
           "bg-sidebar-accent hover:bg-sidebar-accent/80",
