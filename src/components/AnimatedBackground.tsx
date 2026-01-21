@@ -4,8 +4,10 @@ export function AnimatedBackground() {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
       {/* Animated Grid */}
-      <div className="absolute inset-0 animated-grid opacity-50" />
-      
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="animated-grid animated-grid-container opacity-50" />
+      </div>
+
       {/* Gradient Orbs */}
       <motion.div
         className="absolute w-[600px] h-[600px] rounded-full"
@@ -25,7 +27,7 @@ export function AnimatedBackground() {
           ease: 'easeInOut',
         }}
       />
-      
+
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full"
         style={{
@@ -44,7 +46,7 @@ export function AnimatedBackground() {
           ease: 'easeInOut',
         }}
       />
-      
+
       <motion.div
         className="absolute w-[400px] h-[400px] rounded-full"
         style={{

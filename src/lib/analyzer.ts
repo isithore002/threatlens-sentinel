@@ -1,17 +1,17 @@
-import { 
-  suspiciousPhrases, 
-  ManipulationTactic, 
+import {
+  suspiciousPhrases,
+  ManipulationTactic,
   ScamCategory,
   tacticLabels,
-  categoryLabels 
+  categoryLabels
 } from '@/data/sampleScams';
-import { 
-  AnalysisResult, 
-  RedFlag, 
-  SuspiciousPhrase, 
-  LinkAnalysis, 
+import {
+  AnalysisResult,
+  RedFlag,
+  SuspiciousPhrase,
+  LinkAnalysis,
   SafeAction,
-  AnalysisStep 
+  AnalysisStep
 } from '@/types/analysis';
 
 const shortenedDomains = ['bit.ly', 'tinyurl.com', 'goo.gl', 't.co', 'ow.ly', 'is.gd', 'buff.ly'];
@@ -69,7 +69,7 @@ const trustKeywords = [
 
 export function analyzeMessage(message: string, url?: string): AnalysisResult {
   const lowerMessage = message.toLowerCase();
-  
+
   // Detect suspicious phrases
   const detectedPhrases: SuspiciousPhrase[] = [];
   suspiciousPhrases.forEach(phrase => {
@@ -108,6 +108,15 @@ export function analyzeMessage(message: string, url?: string): AnalysisResult {
   // Determine threat level
   const threatLevel = getThreatLevel(riskScore);
 
+  // Generate evidence and confidence
+  const { evidence, confidenceScore } = generateEvidenceAndConfidence(
+    detectedPhrases,
+    tactics,
+    redFlags,
+    linkAnalysis,
+    category
+  );
+
   // Generate safe actions
   const safeActions = generateSafeActions(category, tactics);
 
@@ -117,6 +126,8 @@ export function analyzeMessage(message: string, url?: string): AnalysisResult {
   return {
     riskScore,
     threatLevel,
+    confidenceScore,
+    evidence,
     category,
     tactics,
     redFlags,
@@ -125,6 +136,62 @@ export function analyzeMessage(message: string, url?: string): AnalysisResult {
     safeActions,
     analysisSteps,
   };
+}
+
+function generateEvidenceAndConfidence(
+  phrases: SuspiciousPhrase[],
+  tactics: ManipulationTactic[],
+  redFlags: RedFlag[],
+  linkAnalysis: LinkAnalysis | null,
+  category: ScamCategory | null
+): { evidence: string[]; confidenceScore: number } {
+  const evidence: string[] = [];
+  let confidenceScore = 0;
+
+  // Collect evidence
+  if (phrases.some(p => p.text.toLowerCase().includes('otp'))) {
+    evidence.push("Direct request for OTP detected");
+    confidenceScore += 40;
+  }
+
+  if (linkAnalysis?.isFakeBrand) {
+    evidence.push(`Impersonation of ${linkAnalysis.brandImpersonated} brand`);
+    confidenceScore += 35;
+  }
+
+  if (linkAnalysis?.isShortened) {
+    evidence.push("Use of shortened URL to hide destination");
+    confidenceScore += 15;
+  }
+
+  if (tactics.includes('urgency')) {
+    evidence.push("High-pressure urgency markers found");
+    confidenceScore += 10;
+  }
+
+  if (tactics.includes('authority')) {
+    evidence.push("Official authority impersonation detected");
+    confidenceScore += 10;
+  }
+
+  if (category) {
+    evidence.push(`Pattern matches known ${category.replace('_', ' ')} scams`);
+    confidenceScore += 15;
+  }
+
+  if (phrases.length > 3) {
+    evidence.push("High density of suspicious phrasing");
+    confidenceScore += 10;
+  }
+
+  // Cap confidence and ensure minimum for detected scams
+  if (evidence.length > 0) {
+    confidenceScore = Math.max(40, Math.min(98, confidenceScore + (redFlags.length * 5)));
+  } else {
+    confidenceScore = 0;
+  }
+
+  return { evidence, confidenceScore };
 }
 
 function getReasonForPhrase(phrase: string): string {
@@ -173,8 +240,8 @@ function detectCategory(message: string): ScamCategory | null {
 }
 
 function generateRedFlags(
-  message: string, 
-  phrases: SuspiciousPhrase[], 
+  message: string,
+  phrases: SuspiciousPhrase[],
   tactics: ManipulationTactic[]
 ): RedFlag[] {
   const flags: RedFlag[] = [];

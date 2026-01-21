@@ -3,6 +3,8 @@ import { ManipulationTactic, ScamCategory } from '@/data/sampleScams';
 export interface AnalysisResult {
   riskScore: number;
   threatLevel: 'low' | 'medium' | 'high' | 'critical';
+  confidenceScore: number;
+  evidence: string[];
   category: ScamCategory | null;
   tactics: ManipulationTactic[];
   redFlags: RedFlag[];
